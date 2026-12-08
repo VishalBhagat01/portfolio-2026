@@ -19,7 +19,7 @@
 </header>
 
 <section class="hero">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="glow"></div>
   <p class="mono">Portfolio · 2026 · New Delhi</p>
   <h1><span class="it">Vishal</span><span>Kumar</span><span class="it r">Bhagat</span></h1>
   <p class="sub">I treat code as a <em>material</em>. Agents that reason, rooms where people build together, systems that hold up.</p>
@@ -27,16 +27,16 @@
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>Agents</span><i>✺</i><span class="it">Real-time</span><i>✺</i><span>Systems</span><i>✺</i><span class="it">Collaboration</span><i>✺</i><span>Code as material</span><i>✺</i>
-  <span>Agents</span><i>✺</i><span class="it">Real-time</span><i>✺</i><span>Systems</span><i>✺</i><span class="it">Collaboration</span><i>✺</i><span>Code as material</span><i>✺</i>
+  <span>Agents</span><i>·</i><span class="it">Real-time</span><i>·</i><span>Systems</span><i>·</i><span class="it">Collaboration</span><i>·</i><span>Code as material</span><i>·</i>
+  <span>Agents</span><i>·</i><span class="it">Real-time</span><i>·</i><span>Systems</span><i>·</i><span class="it">Collaboration</span><i>·</i><span>Code as material</span><i>·</i>
 </div></div>
 
 <section id="gallery" class="work">
-  <h2 class="label">Gallery · Three works</h2>
+  <h2 class="label">Selected works</h2>
   <div class="cards">
 
     <a class="frame c1" href="https://github.com/VishalBhagat01/OSCA">
-      <div class="canvas"><b class="s a"></b><b class="s b"></b><b class="s c"></b><span class="plate">Plate 01</span></div>
+      <div class="canvas"><b class="s a"></b><b class="s b"></b><b class="s c"></b><span class="plate">N°01</span></div>
       <div class="plaque">
         <h3>Sentra <span class="it">AI</span></h3>
         <p>An agent that reads code, plans a fix, writes the patch and tests it. A planner, validators, a fuzzy patch applier and a test runner, working from a skeleton of the code so the model sees less and reasons better.</p>
@@ -46,7 +46,7 @@
     </a>
 
     <a class="frame c2" href="https://github.com/VishalBhagat01/QuantPilot">
-      <div class="canvas"><b class="s a"></b><b class="s b"></b><b class="s c"></b><span class="plate">Plate 02</span></div>
+      <div class="canvas"><b class="s a"></b><b class="s b"></b><b class="s c"></b><span class="plate">N°02</span></div>
       <div class="plaque">
         <h3>Quant<span class="it">Pilot</span></h3>
         <p>A market research assistant with paper trading, for education only. An Analyst, tools and Reviewer loop with Postgres checkpoints, a deterministic RSI/MACD scanner, and guardrails on every order.</p>
@@ -56,7 +56,7 @@
     </a>
 
     <a class="frame c3" href="https://github.com/VishalBhagat01/DevChat">
-      <div class="canvas"><b class="s a"></b><b class="s b"></b><b class="s c"></b><span class="plate">Plate 03</span></div>
+      <div class="canvas"><b class="s a"></b><b class="s b"></b><b class="s c"></b><span class="plate">N°03</span></div>
       <div class="plaque">
         <h3>Dev<span class="it">Chat</span></h3>
         <p>A shared room for writing code together, with an AI in it. Socket.IO on a Redis adapter, JWT auth, Yjs shared editing, and code that runs right in the browser.</p>
@@ -86,12 +86,26 @@
 </section>
 <footer class="mono"><span>© 2026 Vishal Kumar Bhagat</span><span>Delhi NCR</span></footer>
 <script>
-document.querySelectorAll('.frame,.cell,.label').forEach(e=>e.classList.add('rv'));
+document.querySelectorAll('.cell,.label').forEach(e=>e.classList.add('rv'));
 if(location.search.includes('static'))document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-const h=document.querySelector('.hero');
-h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+const cards=[...document.querySelectorAll('.frame')];
+const hero=document.querySelector('.hero');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(){
+  const vh=innerHeight;
+  cards.forEach((c,i)=>{
+    const n=cards[i+1]; if(!n||reduce) return;
+    const top=parseFloat(getComputedStyle(n).top)||0;
+    const d=n.getBoundingClientRect().top-top;
+    const p=Math.min(1,Math.max(0,1-d/(vh*.7)));
+    c.style.transform='scale('+(1-p*.07).toFixed(4)+')';
+    c.style.filter='brightness('+(1-p*.45).toFixed(3)+')';
+  });
+  if(!reduce){const y=Math.min(1,scrollY/vh);hero.style.setProperty('--y',y.toFixed(3));}
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
 </script>
 </body>
 </html>
