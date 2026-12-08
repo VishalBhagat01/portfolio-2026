@@ -118,7 +118,7 @@ function tick(){
     const d=n.getBoundingClientRect().top-top;
     const p=Math.min(1,Math.max(0,1-d/(vh*.7)));
     c.style.transform='scale('+(1-p*.07).toFixed(4)+')';
-    c.style.filter='brightness('+(1-p*.45).toFixed(3)+')';
+    c.style.filter='brightness('+(1-p*.1).toFixed(3)+')';
   });
   if(!reduce){const y=Math.min(1,scrollY/vh);hero.style.setProperty('--y',y.toFixed(3));}
 }
