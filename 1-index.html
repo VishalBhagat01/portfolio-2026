@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vishal Bhagat — Software Engineer</title>
+<meta name="description" content="Vishal Kumar Bhagat. CSE student building AI agents and real-time systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<header class="top">
+  <a href="#" class="mark">VB<sup>®</sup></a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <span class="status"><i></i>Open to internships</span>
+</header>
+
+<section class="hero">
+  <p class="mono">Software engineer · New Delhi, IN · B.Tech CSE '28</p>
+  <h1><span>Vishal</span><span class="it">Kumar</span><span>Bhagat</span></h1>
+  <p class="sub">I build <em>AI agents</em> that patch code, and <em>real-time</em> tools people can write code in together.</p>
+  <a class="down" href="#work">Selected work ↓</a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>LangGraph</span><span>✺</span><span>React</span><span>✺</span><span>FastAPI</span><span>✺</span><span>Socket.IO</span><span>✺</span><span>Redis</span><span>✺</span><span>PostgreSQL</span><span>✺</span><span>Yjs</span><span>✺</span><span>MongoDB</span><span>✺</span>
+  <span>LangGraph</span><span>✺</span><span>React</span><span>✺</span><span>FastAPI</span><span>✺</span><span>Socket.IO</span><span>✺</span><span>Redis</span><span>✺</span><span>PostgreSQL</span><span>✺</span><span>Yjs</span><span>✺</span><span>MongoDB</span><span>✺</span>
+</div></div>
+
+<section id="work" class="work">
+  <h2 class="label">(01) Selected work</h2>
+
+  <a class="proj" href="https://github.com/VishalBhagat01/OSCA">
+    <span class="n">01</span>
+    <div class="body">
+      <h3>Sentra <span class="it">AI</span></h3>
+      <p>A LangGraph agent that patches code. A planner, patch generator, validators, a fuzzy patch applier and a test runner. An AST skeletonizer keeps the LLM's context small.</p>
+      <p class="mono tags">LangGraph / Python / AST</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="proj" href="https://github.com/VishalBhagat01/QuantPilot">
+    <span class="n">02</span>
+    <div class="body">
+      <h3>Quant<span class="it">Pilot</span></h3>
+      <p>AI market research with paper trading, for education only. An Analyst, tools and Reviewer loop with Postgres checkpoints, a deterministic RSI/MACD scanner, and guardrails on every order.</p>
+      <p class="mono tags">React / FastAPI / PostgreSQL / LangGraph</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="proj" href="https://github.com/VishalBhagat01/DevChat">
+    <span class="n">03</span>
+    <div class="body">
+      <h3>Dev<span class="it">Chat</span></h3>
+      <p>A real-time collaborative coding workspace with an AI assistant. Socket.IO on a Redis adapter, JWT auth, Yjs shared editing, and code that runs in the browser.</p>
+      <p class="mono tags">React / Node / Socket.IO / Redis / MongoDB</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+</section>
+
+<section id="about" class="about">
+  <h2 class="label">(02) About</h2>
+  <div class="bento">
+    <div class="cell big"><p class="mono">Now</p><p class="statement">Third-year <em>B.Tech CSE</em> at BPIT, New Delhi. Looking for an internship where I ship real things.</p></div>
+    <div class="cell stat"><b>8.6</b><span class="mono">CGPA</span></div>
+    <div class="cell stat acc"><b>500+</b><span class="mono">DSA problems solved</span></div>
+    <div class="cell"><p class="mono">Experience</p><p>Intern at <b>Meraki</b><br>Jun – Jul 2026</p></div>
+    <div class="cell"><p class="mono">Focus</p><p>AI agents, backend systems, real-time collaboration.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="label">(03) Contact</h2>
+  <a class="mail" href="mailto:vishalbhagattt01@gmail.com">Let's build<br><span class="it">something.</span></a>
+  <p class="mono links"><a href="mailto:vishalbhagattt01@gmail.com">vishalbhagattt01@gmail.com</a><a href="https://github.com/VishalBhagat01">GitHub ↗</a><a href="https://linkedin.com/in/vishalbhagat01">LinkedIn ↗</a></p>
+</section>
+<footer class="mono"><span>© 2026 Vishal Kumar Bhagat</span><span>Delhi NCR</span></footer>
+<script>
+document.querySelectorAll('.proj,.cell,.label').forEach(e=>e.classList.add('rv'));
+if(location.search.includes('static'))document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
