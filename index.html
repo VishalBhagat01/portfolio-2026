@@ -113,7 +113,7 @@
 </section>
 <footer class="mono"><span>© 2026 Vishal Kumar Bhagat</span><span>Delhi NCR</span></footer>
 <script>
-const BOOKING_URL=""; // cal.com / Google Calendar link goes here, e.g. "https://cal.com/vishalbhagat01"
+const BOOKING_URL="https://cal.com/vishalbhagat01/15min";
 document.querySelectorAll('[data-book]').forEach(a=>{if(BOOKING_URL){a.href=BOOKING_URL;a.target="_blank";a.rel="noopener"}else{a.href="mailto:vishalbhagattt01@gmail.com?subject=Book%20a%20call"}});
 document.getElementById('tgl').addEventListener('click',()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{try{if(localStorage.getItem('theme'))return}catch(x){}document.documentElement.dataset.theme=e.matches?'dark':'light'});
