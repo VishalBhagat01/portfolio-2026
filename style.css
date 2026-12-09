@@ -64,21 +64,31 @@ section{padding:clamp(64px,10vw,130px) clamp(18px,4vw,64px) clamp(16px,3vw,32px)
 .stat.acc .mono{color:var(--statmute)}
 .cell p b{font-weight:500;color:var(--acc)}
 .contact{padding-bottom:clamp(64px,10vw,130px)}
+/* book a call */
+.bookbtn{display:inline-flex;align-items:center;font:500 13px "Space Grotesk",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--hair2);color:var(--ink);white-space:nowrap;cursor:pointer;transition:border-color .3s,color .3s}
+.bookbtn:hover{border-color:var(--acc);color:var(--acc)}
+.bookcard{background:var(--big);color:var(--bigink);border:1px solid var(--big);border-radius:var(--r);padding:clamp(28px,4.5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,2.4vw,30px)}
+.bookcard .statement{color:var(--bigink)}
+.bookcard .statement em{color:var(--bigacc)}
+.booksub{color:var(--bigmute);max-width:34em}
+.bookcta{display:inline-flex;align-items:center;gap:10px;background:var(--bigacc);color:var(--big);font-weight:500;font-size:16px;padding:14px 28px;border-radius:999px;cursor:pointer;transition:transform .3s}
+.bookcta:hover{transform:translateY(-2px)}
+.bookcta i{font-style:normal}
 .mail{display:block;font-weight:500;font-size:clamp(46px,12vw,190px);line-height:.92;letter-spacing:-.055em;text-transform:uppercase;transition:color .3s}
 .mail .it{text-transform:none;color:var(--acc);letter-spacing:-.03em}
 .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(24px,4vw,48px)}
 .links a{border-bottom:1px solid var(--acc);word-break:break-all}.links a:hover{color:var(--acc)}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px clamp(18px,4vw,64px);border-top:1px solid var(--line)}
-.cell.rv,.label.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.cell.rv.in,.label.rv.in{opacity:1;transform:none}
+.cell.rv,.label.rv,.bookcard.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.cell.rv.in,.label.rv.in,.bookcard.rv.in{opacity:1;transform:none}
 @media(max-width:900px){
  .frame{grid-template-columns:1fr;min-height:0;gap:20px}
  .frame:nth-child(1){top:76px}.frame:nth-child(2){top:90px}.frame:nth-child(3){top:104px}.frame:nth-child(4){top:118px}.frame:nth-child(5){top:132px}.frame:nth-child(6){top:146px}
  .head{gap:10px}
  .bento{grid-template-columns:repeat(2,1fr)}.cell.big{grid-column:span 2;grid-row:auto}
 }
-@media(max-width:620px){.top nav{display:none}.status{font-size:10px}h1 .it.r{padding-left:.4em}.cell{min-height:150px}.head h3{font-size:44px}}
+@media(max-width:620px){.top nav{display:none}.status{font-size:10px}.top .bookbtn{display:none}h1 .it.r{padding-left:.4em}.cell{min-height:150px}.head h3{font-size:44px}}
 @media(max-width:380px){.bento{grid-template-columns:1fr}.cell.big{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.cell.rv,.label.rv{opacity:1;transform:none}.s{transition:none}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.cell.rv,.label.rv,.bookcard.rv{opacity:1;transform:none}.s{transition:none}}
 
 .bento .cell:nth-child(4){background:var(--b4)}
 .bento .cell:nth-child(5){background:var(--b5)}
@@ -86,7 +96,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 .status i{box-shadow:0 0 0 4px var(--ring)}
 .mark .it,.label{color:var(--acc)}
 
-body,.top,.cell,.frame{transition:background-color .3s,color .3s,border-color .3s}
+body,.top,.cell,.frame,.bookcard{transition:background-color .3s,color .3s,border-color .3s}
 .tgl{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--hair2);background:transparent;color:var(--ink);cursor:pointer;padding:0}
 .tgl:hover{border-color:var(--acc);color:var(--acc)}
 .tgl svg{width:17px;height:17px}.tgl .sun{display:none}
