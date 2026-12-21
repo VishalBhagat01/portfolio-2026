@@ -252,3 +252,44 @@ body,.top,.cell,.frame,.bookcard{transition:background-color .3s,color .3s,borde
  .ossgrid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.oscard.rv{opacity:1;transform:none}}
+
+/* ============ disclosures (projects + pull requests) ============ */
+.disc{margin-top:clamp(4px,1vw,10px)}
+.disc>summary{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);list-style:none;cursor:pointer;padding:clamp(13px,1.5vw,18px) clamp(15px,2vw,24px);border:1px solid var(--hair2);border-radius:999px;background:var(--s1);transition:border-color .3s,background-color .3s,color .3s}
+.disc>summary::-webkit-details-marker{display:none}
+.disc>summary::marker{content:""}
+.disc>summary:hover{border-color:var(--acc)}
+.disc>summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.disclabel{font:400 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.discrule{flex:1;height:1px;min-width:10px;background:var(--hair2)}
+.discmeta{font:400 10.5px/1.4 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.discsign{position:relative;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--hair2);color:var(--acc);transition:border-color .3s,background-color .3s}
+.discsign i{position:absolute;left:50%;top:50%;width:11px;height:1px;background:currentColor;transform:translate(-50%,-50%);transition:transform .3s,opacity .3s}
+.discsign i:last-child{transform:translate(-50%,-50%) rotate(90deg)}
+.disc>summary:hover .discsign{border-color:var(--acc)}
+.disc[open]>summary{border-color:var(--acc);margin-bottom:clamp(22px,3.5vw,40px)}
+.disc[open]>summary .discsign i:last-child{transform:translate(-50%,-50%) rotate(180deg);opacity:0}
+.discbody .ossrow:last-child{margin-bottom:0}
+/* the collapsed project group keeps the same card language, its own stack order */
+.cards.more .frame:nth-child(1){top:152px;background:var(--c4)}
+.cards.more .frame:nth-child(2){top:172px;background:var(--c5)}
+.cards.more .frame:nth-child(3){top:192px;background:var(--c6)}
+.cards.more .frame:nth-child(4){top:212px;background:var(--c7)}
+.cards.more .frame:nth-child(5){top:232px;background:var(--c8)}
+@media(max-width:900px){
+ .cards.more .frame:nth-child(1){top:118px}
+ .cards.more .frame:nth-child(2){top:132px}
+ .cards.more .frame:nth-child(3){top:146px}
+ .cards.more .frame:nth-child(4){top:160px}
+ .cards.more .frame:nth-child(5){top:174px}
+}
+@media(max-width:620px){
+ .disc>summary{padding:12px 14px;gap:10px}
+ .disclabel{font-size:11px}
+ .discmeta{display:none}
+ .discsign{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .disc>summary,.discsign,.discsign i{transition:none}
+}
+.work .cards{padding-bottom:0}

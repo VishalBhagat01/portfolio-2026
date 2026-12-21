@@ -139,6 +139,17 @@
       </div>
     </a>
 
+  </div>
+
+  <details class="disc" id="more-projects">
+    <summary>
+      <span class="disclabel">Five more projects</span>
+      <span class="discrule" aria-hidden="true"></span>
+      <span class="discmeta">RAG-Eval · Intentify · AutoReact · Adomatic · OrbitOS</span>
+      <span class="discsign" aria-hidden="true"><i></i><i></i></span>
+    </summary>
+    <div class="cards more">
+
     <a class="frame" href="https://github.com/VishalBhagat01/RAG-Eval">
       <div class="head"><span class="num">04</span><h3>RAG<span class="it">Eval</span></h3></div>
       <div class="plaque">
@@ -356,7 +367,8 @@
         </svg>
       </div>
     </a>
-  </div>
+    </div>
+  </details>
   </section>
 
 
@@ -366,6 +378,15 @@
     <p class="statement">Fixes in the <em>retrieval</em> and evaluation layer of a Jenkins plugin, and test coverage for Kubeflow's MCP server.</p>
     <p class="osssub">Merged work first, then what is still in review. Each card opens the pull request itself.</p>
   </div>
+
+  <details class="disc ossdisc">
+    <summary>
+      <span class="disclabel">Six pull requests</span>
+      <span class="discrule" aria-hidden="true"></span>
+      <span class="discmeta">four merged · two in review</span>
+      <span class="discsign" aria-hidden="true"><i></i><i></i></span>
+    </summary>
+    <div class="discbody">
 
   <div class="ossrow">
     <p class="ossgroup mono"><span>Merged</span><i></i></p>
@@ -519,6 +540,8 @@
 
     </div>
   </div>
+    </div>
+  </details>
 </section>
 
 <section id="activity" class="activity">
@@ -674,6 +697,7 @@ function tick(){
   const vh=innerHeight;
   cards.forEach((c,i)=>{
     const n=cards[i+1]; if(!n||reduce) return;
+    if(!n.getClientRects().length){c.style.transform='';c.style.filter='';return}
     const top=parseFloat(getComputedStyle(n).top)||0;
     const d=n.getBoundingClientRect().top-top;
     const p=Math.min(1,Math.max(0,1-d/(vh*.7)));
@@ -682,7 +706,9 @@ function tick(){
   });
   if(!reduce){const y=Math.min(1,scrollY/vh);hero.style.setProperty('--y',y.toFixed(3));}
 }
-addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);
+document.querySelectorAll('details.disc').forEach(d=>d.addEventListener('toggle',()=>tick()));
+tick();
 </script>
 </body>
 </html>
